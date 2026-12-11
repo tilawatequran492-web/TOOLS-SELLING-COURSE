@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-abyss: #0d1838;
+    --bg-deep: #112047;
+    --bg-navy: #162957;
+    --bg-elevated: #1c3369;
+    --accent-royal: #2563eb;
+    --accent-electric: #3b82f6;
+    --accent-cyan: #22d3ee;
+    --accent-gold: #f59e0b;
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    background-color: #0d1838;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0d1838;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Illuminated 3D Primary Button */
+.btn-3d-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 58%, #1e3a8a 100%);
+  color: #ffffff;
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(10, 22, 60, 0.65),
+    0 6px 0 #0f2563,
+    0 12px 28px rgba(37, 99, 235, 0.45),
+    0 0 24px rgba(34, 211, 238, 0.25);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+  overflow: hidden;
+  transform: translateY(0);
+}
+
+.btn-3d-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-3d-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(10, 22, 60, 0.65),
+    0 8px 0 #0f2563,
+    0 18px 36px rgba(59, 130, 246, 0.6),
+    0 0 34px rgba(34, 211, 238, 0.42);
+}
+
+.btn-3d-primary:hover::before {
+  transform: translateX(300%);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 2px 0 #0f2563,
+    0 6px 14px rgba(37, 99, 235, 0.4);
+}
+
+/* Illuminated 3D Secondary Glass Button */
+.btn-3d-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, rgba(28, 51, 105, 0.92) 0%, rgba(17, 32, 71, 0.96) 100%);
+  color: #f1f5f9;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.28),
+    0 5px 0 #0b1636,
+    0 10px 24px rgba(10, 22, 56, 0.55),
+    0 0 18px rgba(34, 211, 238, 0.18);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, color 180ms ease;
+  overflow: hidden;
+  transform: translateY(0);
+}
+
+.btn-3d-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(56, 189, 248, 0.2) 50%, transparent 80%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-3d-secondary:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-color: rgba(34, 211, 238, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.32),
+    0 7px 0 #060b1c,
+    0 16px 32px rgba(6, 182, 212, 0.24),
+    0 0 24px rgba(34, 211, 238, 0.28);
+}
+
+.btn-3d-secondary:hover::before {
+  transform: translateX(300%);
+}
+
+.btn-3d-secondary:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(125, 211, 252, 0.2),
+    0 2px 0 #060b1c,
+    0 6px 14px rgba(2, 6, 23, 0.6);
+}
+
+/* Illuminated Gold Accent 3D Button */
+.btn-3d-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 70%, #b45309 100%);
+  color: #050816;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 6px 0 #78350f,
+    0 14px 30px rgba(245, 158, 11, 0.35);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+  overflow: hidden;
+  transform: translateY(0);
+}
+
+.btn-3d-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 8px 0 #78350f,
+    0 18px 36px rgba(245, 158, 11, 0.5);
+}
+
+.btn-3d-gold:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 2px 0 #78350f,
+    0 6px 14px rgba(245, 158, 11, 0.3);
+}
+
+/* 3D Surface Card with Animated Border Glow */
+.card-3d-surface {
+  position: relative;
+  background: linear-gradient(155deg, rgba(26, 47, 98, 0.88) 0%, rgba(17, 32, 71, 0.94) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.2),
+    0 18px 40px -15px rgba(8, 17, 46, 0.72);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.card-3d-surface:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.3),
+    0 24px 48px -14px rgba(37, 99, 235, 0.42),
+    0 0 30px rgba(34, 211, 238, 0.18);
+}
+
+/* Subtle Architectural Grid Background */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none !important;
+  }
+  .btn-3d-primary::before,
+  .btn-3d-secondary::before {
+    display: none;
+  }
+  .card-3d-surface:hover,
+  .btn-3d-primary:hover,
+  .btn-3d-secondary:hover,
+  .btn-3d-gold:hover {
+    transform: none;
+  }
+}
